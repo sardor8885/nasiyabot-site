@@ -35,5 +35,5 @@
 ## Контакты
 - Сайт: https://nasiyabot.uz/
 - Telegram-бот: https://t.me/nasiyadaftar_uz_bot
-- Email: s.azimov@thepower.uz
+- Email: info@nasiyabot.uz
 - Город: Ташкент, Узбекистан

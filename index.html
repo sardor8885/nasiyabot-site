@@ -24,7 +24,7 @@
    "name": "Nasiya Daftar",
    "url": "https://nasiyabot.uz/",
    "logo": "https://nasiyabot.uz/logo.svg",
-   "email": "s.azimov@thepower.uz",
+   "email": "info@nasiyabot.uz",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Ташкент",
@@ -285,6 +285,10 @@
 
   /* the hero window: one shop's voice entry */
   .hero__window .d-msg--me { white-space: normal; }
+.nd-mail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-top:var(--s-2)}
+.nd-copy{font:inherit;font-size:.9em;padding:.35em .9em;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--accent,#1B3C8C);cursor:pointer}
+.nd-copy:hover{background:rgba(27,60,140,.06)}
+.nd-copy:focus-visible{outline:2px solid var(--accent,#1B3C8C);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -569,7 +573,8 @@
       <div class="grid">
         <div class="span-5">
           <h2 id="faq-h">Вопросы</h2>
-          <p>Не нашли ответ — напишите нам. <a class="link" href="mailto:s.azimov@thepower.uz">Написать письмо</a></p>
+          <p>Не нашли ответ — напишите нам на почту:</p>
+          <p class="nd-mail"><a class="link" href="mailto:info@nasiyabot.uz">info@nasiyabot.uz</a> <button type="button" class="nd-copy" data-copy="info@nasiyabot.uz">Скопировать</button></p>
           <a class="nd-tg" href="https://t.me/nasiyadaftar_uz_bot?start=faq"><span class="ic-tile"><img src="assets/icons/telegram.svg" alt="" width="28" height="28"></span><span><b>@nasiyadaftar_uz_bot</b><span class="muted">Бот отвечает на узбекском и русском</span></span></a>
         </div>
         <div class="faq span-6 start-7">
@@ -602,7 +607,7 @@
         </div>
         <div class="span-2 footer__col"><h3>Продукт</h3><ul><li><a href="#notebook">Тетрадь</a></li><li><a href="#features">Возможности</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Начало</h3><ul><li><a href="#start">Как начать</a></li><li><a href="#price">Цена</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Помощь</h3><ul><li><a href="#faq">Вопросы</a></li><li><a href="mailto:s.azimov@thepower.uz">Написать нам</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Помощь</h3><ul><li><a href="#faq">Вопросы</a></li><li><a href="mailto:info@nasiyabot.uz">info@nasiyabot.uz</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Telegram</h3><ul><li><a href="https://t.me/nasiyadaftar_uz_bot?start=site">Бот магазина</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -620,5 +625,11 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.nd-copy');if(!b)return;var t=b.getAttribute('data-copy');
+function done(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},2000)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(a);done()}});
+</script>
 </body>
 </html>
